@@ -8,7 +8,7 @@
 - **Тренер (TRAINER)**: `id`, ім'я (`full_name`), спеціалізація (`specialization`).
 - **Клієнт (CLIENT)**: `id`, ім'я (`full_name`), телефон (`phone`).
 - **Тарифний план (TARIFF)**: `id`, `club_id`, назва (`name`: разовий / місячний / безлімітний), термін у днях (`duration_days`), ліміт відвідувань (`visits_limit`, NULL для безліміту), ціна (`price`).
-- **Абонемент (SUBSCRIPTION)**: `id`, `client_id`, `tariff_id`, дата початку (`start_date`), дата кінця (`end_date`), статус (`status`).
+- **Абонемент (SUBSCRIPTION)**: `id`, `client_id`, `tariff_id`, дата початку (`start_date`), дата кінця (`end_date`), статус (`status`: активний / завершений / скасований).
 - **Групове заняття (GROUP_CLASS)**: `id`, `club_id`, `trainer_id`, назва (`title`), час початку (`start_time`), ліміт місць (`max_people`).
 - **Запис на заняття (CLASS_BOOKING)**: `id`, `class_id`, `subscription_id`, час запису (`booked_at`), статус (`status`: активний / скасовано).
 - **Відвідування (VISIT)**: `id`, `subscription_id`, `class_id` (необов'язково, якщо клієнт прийшов саме на групове заняття), час входу (`check_in`).
