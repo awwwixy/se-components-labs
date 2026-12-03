@@ -3,37 +3,43 @@ Feature: UC7 Зафіксувати відвідування клубу (check-i
   Кількість використаних візитів = кількість записів VISIT за абонементом (окремого поля немає).
 
   Background:
-    Given клієнт "Олена" (CLIENT) має абонемент (SUBSCRIPTION) за тарифом (TARIFF) "місячний" клубу "Центр"
-    And TARIFF.visits_limit = 12
+    Given клієнт "Олена" (CLIENT) має абонемент (SUBSCRIPTION) у клубі "Центр"
     And адміністратор працює на рецепції клубу "Центр"
 
-  Scenario: S1 Прихід у тренажерний зал з активним абонементом
-    Given SUBSCRIPTION.status = "активний"
+  Scenario Outline: S1 Прихід у тренажерний зал з активним абонементом
+    Given SUBSCRIPTION.status = "активний" за тарифом "<тариф>" з TARIFF.visits_limit = <ліміт>
     And сьогоднішня дата в межах SUBSCRIPTION.start_date — SUBSCRIPTION.end_date
-    And за абонементом уже є 5 записів VISIT
+    And за абонементом уже є <було> записів VISIT
     When адміністратор фіксує відвідування без вибору заняття
     Then створюється VISIT з subscription_id цього абонемента, check_in = поточний час і class_id = NULL
-    And за абонементом стає 6 записів VISIT
+    And за абонементом стає <стало> записів VISIT
+    And <ліміт_перевірка>
+
+    Examples:
+      | тариф       | ліміт | було | стало | ліміт_перевірка                    |
+      | місячний    | 12    | 5    | 6     | використано 6 з 12 візитів         |
+      | безлімітний | NULL  | 40   | 41    | ліміт відвідувань не перевіряється |
 
   Scenario: S2 Прихід на групове заняття за попереднім записом
-    Given SUBSCRIPTION.status = "активний"
+    Given SUBSCRIPTION.status = "активний" за тарифом "місячний" з TARIFF.visits_limit = 12
     And сьогоднішня дата в межах SUBSCRIPTION.start_date — SUBSCRIPTION.end_date
-    And у клубі "Центр" є GROUP_CLASS "Йога" сьогодні о 18:00
+    And є GROUP_CLASS "Йога" сьогодні о 18:00, де GROUP_CLASS.club_id = TARIFF.club_id (клуб "Центр")
     And клієнт має CLASS_BOOKING на це заняття зі status = "активний"
     When адміністратор фіксує відвідування на заняття "Йога"
     Then створюється VISIT з subscription_id цього абонемента і class_id заняття "Йога"
     And CLASS_BOOKING залишається зі status = "активний"
 
   Scenario Outline: S3 Відмова через недійсний абонемент
-    Given <умова>
+    Given SUBSCRIPTION за тарифом "місячний" з TARIFF.visits_limit = 12
+    And <умова>
     When адміністратор намагається зафіксувати відвідування
     Then система відмовляє з повідомленням "<повідомлення>"
     And новий VISIT не створюється
 
     Examples:
-      | умова                                             | повідомлення                        |
-      | SUBSCRIPTION.end_date раніше за сьогоднішню дату | Термін дії абонемента закінчився    |
-      | за абонементом уже є 12 записів VISIT            | Ліміт відвідувань вичерпано (12/12) |
+      | умова                                 | повідомлення                                      |
+      | SUBSCRIPTION.end_date = 30.11.2026    | Абонемент недійсний: термін дії минув 30.11.2026  |
+      | за абонементом уже є 12 записів VISIT | Ліміт відвідувань вичерпано: використано 12 з 12  |
 
   Scenario: S4 Купівля абонемента на рецепції (extend UC3)
     Given у клієнта немає SUBSCRIPTION зі status = "активний"
