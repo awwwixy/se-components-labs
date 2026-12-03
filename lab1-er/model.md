@@ -22,7 +22,7 @@ erDiagram
         int club_id FK
         string name "разовий / місячний / безлімітний"
         int duration_days "термін у днях"
-        int visits_limit "NULL для безліміту"
+        int visits_limit "необов'язково (NULL) — безлімітний тариф"
         decimal price "ціна"
     }
     SUBSCRIPTION {
@@ -38,7 +38,8 @@ erDiagram
         int club_id FK
         int trainer_id FK
         string title "назва"
-        datetime start_time "час початку"
+        datetime start_time "дата і час початку"
+        int duration_min "тривалість у хвилинах"
         int max_people "ліміт місць"
     }
     CLASS_BOOKING {
@@ -51,7 +52,7 @@ erDiagram
     VISIT {
         int id PK
         int subscription_id FK
-        int class_id FK "необов'язково"
+        int class_id FK "необов'язково (NULL) — прихід у зал без заняття"
         datetime check_in "час входу"
     }
 
