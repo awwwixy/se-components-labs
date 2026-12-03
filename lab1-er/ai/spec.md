@@ -7,11 +7,11 @@
 - **Клуб (CLUB)**: `id` (int), назва (`name`, string), адреса (`address`, string).
 - **Тренер (TRAINER)**: `id` (int), ім'я (`full_name`, string), спеціалізація (`specialization`, string).
 - **Клієнт (CLIENT)**: `id` (int), ім'я (`full_name`, string), телефон (`phone`, string).
-- **Тарифний план (TARIFF)**: `id` (int), `club_id` (int), назва (`name`, string: разовий / місячний / безлімітний), термін у днях (`duration_days`, int), ліміт відвідувань (`visits_limit`, int, NULL для безліміту), ціна (`price`, decimal).
+- **Тарифний план (TARIFF)**: `id` (int), `club_id` (int), назва (`name`, string: разовий / місячний / безлімітний), термін у днях (`duration_days`, int), ліміт відвідувань (`visits_limit`, int, необов'язково (NULL) — для безлімітного тарифу), ціна (`price`, decimal).
 - **Абонемент (SUBSCRIPTION)**: `id` (int), `client_id` (int), `tariff_id` (int), дата початку (`start_date`, date), дата кінця (`end_date`, date), статус (`status`, string: активний / завершений / скасований).
-- **Групове заняття (GROUP_CLASS)**: `id` (int), `club_id` (int), `trainer_id` (int), назва (`title`, string), дата і час початку (`start_time`, datetime), ліміт місць (`max_people`, int).
+- **Групове заняття (GROUP_CLASS)**: `id` (int), `club_id` (int), `trainer_id` (int), назва (`title`, string), дата і час початку (`start_time`, datetime), тривалість у хвилинах (`duration_min`, int), ліміт місць (`max_people`, int).
 - **Запис на заняття (CLASS_BOOKING)**: `id` (int), `class_id` (int), `subscription_id` (int), час запису (`booked_at`, datetime), статус (`status`, string: активний / скасовано).
-- **Відвідування (VISIT)**: `id` (int), `subscription_id` (int), `class_id` (int, необов'язково, якщо клієнт прийшов саме на групове заняття), час входу (`check_in`, datetime).
+- **Відвідування (VISIT)**: `id` (int), `subscription_id` (int), `class_id` (int, необов'язково (NULL) — якщо клієнт прийшов не на групове заняття, а в тренажерний зал), час входу (`check_in`, datetime).
 
 ## Зв'язки
 - **CLUB — TRAINER**: у клубі працює 0 або багато тренерів, і один тренер може працювати в кількох клубах (зв'язок `M:N`, оскільки додаткових атрибутів немає).
@@ -32,4 +32,5 @@
 - Попередній запис на групове заняття (`CLASS_BOOKING`) лише бронює місце, а фактичне відвідування (`VISIT` із заповненим `class_id`) фіксується адміністратором при вході в клуб і витрачає 1 відвідування з абонемента.
 - Кількість активних записів (`CLASS_BOOKING`) на одне групове заняття (`GROUP_CLASS`) не може перевищувати ліміт місць цього заняття (`max_people`).
 - Запис на групове заняття (`CLASS_BOOKING`) та відвідування (`VISIT`) можливі лише в тому клубі, до якого прив'язаний тариф абонемента (`TARIFF.club_id`).
-- Один тренер не може проводити два заняття в один і той самий час.
+- Один тренер не може проводити два заняття, часові інтервали яких (`start_time` + `duration_min`) перетинаються.
+- Усі необов'язкові поля однаково позначені як `необов'язково (NULL)` у `spec.md` та мають відповідний коментар на ER-діаграмі.
