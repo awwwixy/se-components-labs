@@ -41,3 +41,5 @@
 1. Домен і модель даних (ER) — [lab1-er/](lab1-er/) · захист: [DEFENSE.md](lab1-er/DEFENSE.md)
 
 2. Вимоги та Use Cases — [lab2-usecases/](lab2-usecases/) · захист: [DEFENSE.md](lab2-usecases/DEFENSE.md)
+
+3. Взаємодія (Sequence) — [lab3-sequence/](lab3-sequence/) · захист: [DEFENSE.md](lab3-sequence/DEFENSE.md)
