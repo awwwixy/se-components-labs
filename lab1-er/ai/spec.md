@@ -4,14 +4,14 @@
 Модель потрібна для обліку клубів, тренерів, клієнтів, абонементів та відвідувань у мережі фітнес-клубів. Вона дозволяє контролювати ліміти відвідувань, термін дії абонементів та запис на групові заняття.
 
 ## Сутності та атрибути
-- **Клуб (CLUB)**: `id`, назва (`name`), адреса (`address`).
-- **Тренер (TRAINER)**: `id`, ім'я (`full_name`), спеціалізація (`specialization`).
-- **Клієнт (CLIENT)**: `id`, ім'я (`full_name`), телефон (`phone`).
-- **Тарифний план (TARIFF)**: `id`, `club_id`, назва (`name`: разовий / місячний / безлімітний), термін у днях (`duration_days`), ліміт відвідувань (`visits_limit`, NULL для безліміту), ціна (`price`).
-- **Абонемент (SUBSCRIPTION)**: `id`, `client_id`, `tariff_id`, дата початку (`start_date`), дата кінця (`end_date`), статус (`status`: активний / завершений / скасований).
-- **Групове заняття (GROUP_CLASS)**: `id`, `club_id`, `trainer_id`, назва (`title`), час початку (`start_time`), ліміт місць (`max_people`).
-- **Запис на заняття (CLASS_BOOKING)**: `id`, `class_id`, `subscription_id`, час запису (`booked_at`), статус (`status`: активний / скасовано).
-- **Відвідування (VISIT)**: `id`, `subscription_id`, `class_id` (необов'язково, якщо клієнт прийшов саме на групове заняття), час входу (`check_in`).
+- **Клуб (CLUB)**: `id` (int), назва (`name`, string), адреса (`address`, string).
+- **Тренер (TRAINER)**: `id` (int), ім'я (`full_name`, string), спеціалізація (`specialization`, string).
+- **Клієнт (CLIENT)**: `id` (int), ім'я (`full_name`, string), телефон (`phone`, string).
+- **Тарифний план (TARIFF)**: `id` (int), `club_id` (int), назва (`name`, string: разовий / місячний / безлімітний), термін у днях (`duration_days`, int), ліміт відвідувань (`visits_limit`, int, NULL для безліміту), ціна (`price`, decimal).
+- **Абонемент (SUBSCRIPTION)**: `id` (int), `client_id` (int), `tariff_id` (int), дата початку (`start_date`, date), дата кінця (`end_date`, date), статус (`status`, string: активний / завершений / скасований).
+- **Групове заняття (GROUP_CLASS)**: `id` (int), `club_id` (int), `trainer_id` (int), назва (`title`, string), час початку (`start_time`), ліміт місць (`max_people`, int).
+- **Запис на заняття (CLASS_BOOKING)**: `id` (int), `class_id` (int), `subscription_id` (int), час запису (`booked_at`, datetime), статус (`status`, string: активний / скасовано).
+- **Відвідування (VISIT)**: `id` (int), `subscription_id` (int), `class_id` (int, необов'язково, якщо клієнт прийшов саме на групове заняття), час входу (`check_in`, datetime).
 
 ## Зв'язки
 - **CLUB — TRAINER**: у клубі працює 0 або багато тренерів, і один тренер може працювати в кількох клубах (зв'язок `M:N`, оскільки додаткових атрибутів немає).
