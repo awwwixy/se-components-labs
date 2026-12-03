@@ -2,10 +2,10 @@
 
 ```mermaid
 flowchart LR
-    User["👤 Користувач"]
-    Client["👤 Клієнт"]
-    Admin["👤 Адміністратор клубу"]
-    Trainer["👤 Тренер"]
+    User["«actor»<br/>Користувач"]
+    Client["«actor»<br/>Клієнт"]
+    Admin["«actor»<br/>Адміністратор клубу"]
+    Trainer["«actor»<br/>Тренер"]
 
     Client -->|узагальнення| User
     Admin -->|узагальнення| User
@@ -28,7 +28,7 @@ flowchart LR
     Client --- UC4
     Client --- UC5
     Client --- UC6
-    Admin --- UC3
+    Admin -. вторинний .- UC3
     Admin --- UC7
     Trainer --- UC8
 
