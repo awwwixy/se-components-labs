@@ -43,3 +43,5 @@
 2. Вимоги та Use Cases — [lab2-usecases/](lab2-usecases/) · захист: [DEFENSE.md](lab2-usecases/DEFENSE.md)
 
 3. Взаємодія (Sequence) — [lab3-sequence/](lab3-sequence/) · захист: [DEFENSE.md](lab3-sequence/DEFENSE.md)
+
+4. Процес / поведінка — [lab4-process/](lab4-process/) · захист: [DEFENSE.md](lab4-process/DEFENSE.md)
