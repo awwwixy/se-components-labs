@@ -30,7 +30,7 @@ erDiagram
         int client_id FK
         int tariff_id FK
         date start_date "дата початку"
-        date end_date "дата кінця"
+        date end_date "дата кінця; зберігається: тариф може змінитися, можливе продовження"
         string status "активний / завершений / скасований"
     }
     GROUP_CLASS {
@@ -56,7 +56,7 @@ erDiagram
         datetime check_in "час входу"
     }
 
-    CLUB }o--o{ TRAINER : "працює в"
+    CLUB }|--o{ TRAINER : "працює в"
     CLUB ||--o{ TARIFF : "має"
     TARIFF ||--o{ SUBSCRIPTION : "оформлено за"
     CLIENT ||--o{ SUBSCRIPTION : "має"
