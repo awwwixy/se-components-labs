@@ -37,6 +37,7 @@ PlantUML з горизонтальними шарами, тому що у виг
 - `FitnessClubDB` — реляційна база даних з усіма таблицями та зв'язками з Lab 1.
 
 ## Інтерфейси
+- Актори з'єднуються зі своїми екранами простими стрілками (`-->`) без інтерфейсів: клієнт — з `ClientPortal`, адміністратор рецепції — з `ReceptionScreen`, тренер — з `TrainerCabinet`,  бо актори не є компонентами.
 - `RestApiGateway` надає (`provided`) `IClientApi`, `IReceptionApi`, `ITrainerApi`, яких потребують (`required`) `ClientPortal`, `ReceptionScreen` і `TrainerCabinet`.
 - Сервіси надають (`provided`) `IClient`, `ICheckIn`, `ISubscription`, `IBooking`, `ISchedule`, яких потребує (`required`) `RestApiGateway`.
 - `CheckInService` також потребує (`required`) `ISubscription` та `IBooking` для перевірки абонемента й запису на вході.
