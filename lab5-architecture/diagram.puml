@@ -1,13 +1,15 @@
 @startuml
 title Мережа фітнес-клубів — Component Diagram (Lab 5)
 skinparam componentStyle uml2
+skinparam nodesep 60
+skinparam ranksep 60
 top to bottom direction
 
 actor "Клієнт" as Client
 actor "Адміністратор рецепції" as Admin
 actor "Тренер" as Trainer
 
-component "Система мережі фітнес-клубів" as System {
+component "Система мережі фітнес-клубів\n " as System {
 
   rectangle "UI" {
     component ClientPortal
@@ -24,28 +26,29 @@ component "Система мережі фітнес-клубів" as System {
 
   rectangle "Сервіси" {
     () "IClient" as IClient
+    () "ISchedule" as ISchedule
+    () "IBooking" as IBooking
     () "ICheckIn" as ICheckIn
     () "ISubscription" as ISubscription
-    () "IBooking" as IBooking
-    () "ISchedule" as ISchedule
+    () "INotification" as INotification
     component ClientService
+    component ScheduleService
+    component BookingService
     component CheckInService
     component SubscriptionService
-    component BookingService
-    component ScheduleService
   }
 
   rectangle "Data Access" {
     () "IClientRepo" as IClientRepo
-    () "ISubscriptionRepo" as ISubscriptionRepo
     () "IClassRepo" as IClassRepo
     () "IBookingRepo" as IBookingRepo
     () "IVisitRepo" as IVisitRepo
+    () "ISubscriptionRepo" as ISubscriptionRepo
     component ClientRepository
-    component SubscriptionRepository
     component ClassRepository
     component BookingRepository
     component VisitRepository
+    component SubscriptionRepository
   }
 
   rectangle "БД" {
@@ -53,13 +56,24 @@ component "Система мережі фітнес-клубів" as System {
     database FitnessClubDB <<database>>
   }
 
-  () "INotification" as INotification
   portout NotificationPort
 }
 
 component NotificationProvider
 
-' актори -> UI
+' порядок компонентів у рядах
+ClientPortal -[hidden]right- ReceptionScreen
+ReceptionScreen -[hidden]right- TrainerCabinet
+ClientService -[hidden]right- ScheduleService
+ScheduleService -[hidden]right- BookingService
+BookingService -[hidden]right- CheckInService
+CheckInService -[hidden]right- SubscriptionService
+ClientRepository -[hidden]right- ClassRepository
+ClassRepository -[hidden]right- BookingRepository
+BookingRepository -[hidden]right- VisitRepository
+VisitRepository -[hidden]right- SubscriptionRepository
+
+' актори -> екрани (без інтерфейсів)
 Client --> ClientPortal
 Admin --> ReceptionScreen
 Trainer --> TrainerCabinet
@@ -74,15 +88,15 @@ TrainerCabinet --( ITrainerApi
 
 ' API -> Сервіси
 ClientService -up- IClient
+ScheduleService -up- ISchedule
+BookingService -up- IBooking
 CheckInService -up- ICheckIn
 SubscriptionService -up- ISubscription
-BookingService -up- IBooking
-ScheduleService -up- ISchedule
 RestApiGateway --( IClient
+RestApiGateway --( ISchedule
+RestApiGateway --( IBooking
 RestApiGateway --( ICheckIn
 RestApiGateway --( ISubscription
-RestApiGateway --( IBooking
-RestApiGateway --( ISchedule
 
 ' залежності між сервісами
 CheckInService --( ISubscription
@@ -90,10 +104,10 @@ CheckInService --( IBooking
 
 ' Сервіси -> Data Access
 ClientRepository -up- IClientRepo
-SubscriptionRepository -up- ISubscriptionRepo
 ClassRepository -up- IClassRepo
 BookingRepository -up- IBookingRepo
 VisitRepository -up- IVisitRepo
+SubscriptionRepository -up- ISubscriptionRepo
 ClientService --( IClientRepo
 CheckInService --( IVisitRepo
 SubscriptionService --( ISubscriptionRepo
@@ -105,14 +119,14 @@ ScheduleService --( IClassRepo
 ' Data Access -> БД
 FitnessClubDB -up- IDatabase
 ClientRepository --( IDatabase
-SubscriptionRepository --( IDatabase
 ClassRepository --( IDatabase
 BookingRepository --( IDatabase
 VisitRepository --( IDatabase
+SubscriptionRepository --( IDatabase
 
-' сповіщення через порт
-NotificationPort -up- INotification
+' сповіщення: INotification на рівні сервісів, надається NotificationProvider через порт
 BookingService --( INotification
 SubscriptionService --( INotification
+NotificationPort -up- INotification
 NotificationPort --> NotificationProvider
 @enduml
