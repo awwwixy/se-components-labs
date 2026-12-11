@@ -1,0 +1,118 @@
+@startuml
+title Мережа фітнес-клубів — Component Diagram (Lab 5)
+skinparam componentStyle uml2
+top to bottom direction
+
+actor "Клієнт" as Client
+actor "Адміністратор рецепції" as Admin
+actor "Тренер" as Trainer
+
+component "Система мережі фітнес-клубів" as System {
+
+  rectangle "UI" {
+    component ClientPortal
+    component ReceptionScreen
+    component TrainerCabinet
+  }
+
+  rectangle "API" {
+    () "IClientApi" as IClientApi
+    () "IReceptionApi" as IReceptionApi
+    () "ITrainerApi" as ITrainerApi
+    component RestApiGateway
+  }
+
+  rectangle "Сервіси" {
+    () "IClient" as IClient
+    () "ICheckIn" as ICheckIn
+    () "ISubscription" as ISubscription
+    () "IBooking" as IBooking
+    () "ISchedule" as ISchedule
+    component ClientService
+    component CheckInService
+    component SubscriptionService
+    component BookingService
+    component ScheduleService
+  }
+
+  rectangle "Data Access" {
+    () "IClientRepo" as IClientRepo
+    () "ISubscriptionRepo" as ISubscriptionRepo
+    () "IClassRepo" as IClassRepo
+    () "IBookingRepo" as IBookingRepo
+    () "IVisitRepo" as IVisitRepo
+    component ClientRepository
+    component SubscriptionRepository
+    component ClassRepository
+    component BookingRepository
+    component VisitRepository
+  }
+
+  rectangle "БД" {
+    () "IDatabase" as IDatabase
+    database FitnessClubDB <<database>>
+  }
+
+  () "INotification" as INotification
+  portout NotificationPort
+}
+
+component NotificationProvider
+
+' актори -> UI
+Client --> ClientPortal
+Admin --> ReceptionScreen
+Trainer --> TrainerCabinet
+
+' UI -> API
+RestApiGateway -up- IClientApi
+RestApiGateway -up- IReceptionApi
+RestApiGateway -up- ITrainerApi
+ClientPortal --( IClientApi
+ReceptionScreen --( IReceptionApi
+TrainerCabinet --( ITrainerApi
+
+' API -> Сервіси
+ClientService -up- IClient
+CheckInService -up- ICheckIn
+SubscriptionService -up- ISubscription
+BookingService -up- IBooking
+ScheduleService -up- ISchedule
+RestApiGateway --( IClient
+RestApiGateway --( ICheckIn
+RestApiGateway --( ISubscription
+RestApiGateway --( IBooking
+RestApiGateway --( ISchedule
+
+' залежності між сервісами
+CheckInService --( ISubscription
+CheckInService --( IBooking
+
+' Сервіси -> Data Access
+ClientRepository -up- IClientRepo
+SubscriptionRepository -up- ISubscriptionRepo
+ClassRepository -up- IClassRepo
+BookingRepository -up- IBookingRepo
+VisitRepository -up- IVisitRepo
+ClientService --( IClientRepo
+CheckInService --( IVisitRepo
+SubscriptionService --( ISubscriptionRepo
+SubscriptionService --( IVisitRepo
+BookingService --( IBookingRepo
+BookingService --( IClassRepo
+ScheduleService --( IClassRepo
+
+' Data Access -> БД
+FitnessClubDB -up- IDatabase
+ClientRepository --( IDatabase
+SubscriptionRepository --( IDatabase
+ClassRepository --( IDatabase
+BookingRepository --( IDatabase
+VisitRepository --( IDatabase
+
+' сповіщення через порт
+NotificationPort -up- INotification
+BookingService --( INotification
+SubscriptionService --( INotification
+NotificationPort --> NotificationProvider
+@enduml
