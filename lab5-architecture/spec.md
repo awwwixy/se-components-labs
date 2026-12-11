@@ -40,7 +40,7 @@ PlantUML з горизонтальними шарами, тому що у виг
 - `RestApiGateway` надає (`provided`) `IClientApi`, `IReceptionApi`, `ITrainerApi`, яких потребують (`required`) `ClientPortal`, `ReceptionScreen` і `TrainerCabinet`.
 - Сервіси надають (`provided`) `IClient`, `ICheckIn`, `ISubscription`, `IBooking`, `ISchedule`, яких потребує (`required`) `RestApiGateway`.
 - `CheckInService` також потребує (`required`) `ISubscription` та `IBooking` для перевірки абонемента й запису на вході.
-- Репозиторії надають (`provided`) `IClientRepo`, `ISubscriptionRepo`, `IClassRepo`, `IBookingRepo`, `IVisitRepo`, яких потребують (`required`) відповідні сервіси.
+- Репозиторії надають (`provided`) свої інтерфейси, яких потребують (`required`) конкретні сервіси: `ClientService` — `IClientRepo`; `CheckInService` — `IVisitRepo`; `SubscriptionService` — `ISubscriptionRepo`, `IVisitRepo`; `BookingService` — `IBookingRepo`, `IClassRepo`; `ScheduleService` — `IClassRepo`.
 - `FitnessClubDB` надає (`provided`) `IDatabase`, якого потребують (`required`) усі репозиторії шару Data Access.
 - `BookingService` та `SubscriptionService` потребують (`required`) інтерфейс `INotification`, який виходить назовні до `NotificationProvider` через порт `NotificationPort` на межі системи.
 
