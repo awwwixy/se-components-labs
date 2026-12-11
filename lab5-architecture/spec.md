@@ -42,10 +42,10 @@ PlantUML з горизонтальними шарами, тому що у виг
 - `CheckInService` також потребує (`required`) `ISubscription` та `IBooking` для перевірки абонемента й запису на вході.
 - Репозиторії надають (`provided`) свої інтерфейси, яких потребують (`required`) конкретні сервіси: `ClientService` — `IClientRepo`; `CheckInService` — `IVisitRepo`; `SubscriptionService` — `ISubscriptionRepo`, `IVisitRepo`; `BookingService` — `IBookingRepo`, `IClassRepo`; `ScheduleService` — `IClassRepo`.
 - `FitnessClubDB` надає (`provided`) `IDatabase`, якого потребують (`required`) усі репозиторії шару Data Access.
-- `BookingService` та `SubscriptionService` потребують (`required`) інтерфейс `INotification`, який виходить назовні до `NotificationProvider` через порт `NotificationPort` на межі системи.
+- `BookingService` та `SubscriptionService` потребують (`required`) інтерфейс `INotification`. Він стоїть на рівні сервісів біля межі системи, а надає (`provided`) його зовнішній `NotificationProvider` через порт `NotificationPort`.
 
 ## Зовнішні інтеграції
-- **Сервіс сповіщень (`NotificationProvider` через порт `NotificationPort` на межі системи):** надсилає SMS/email клієнтам (підтвердження чи скасування запису, нагадування про закінчення абонемента). Порт на межі системи та внутрішній інтерфейс `INotification` ізолюють бізнес-логіку від конкретного провайдера.
+- **Сервіс сповіщень (`NotificationProvider`):** надсилає SMS/email клієнтам (підтвердження чи скасування запису, нагадування про закінчення абонемента). Він надає (`provided`) інтерфейс `INotification`, через який порт `NotificationPort` на межі системи відправляє сповіщення, щоб ізолювати бізнес-логіку від конкретного провайдера.
 - **Платіжна система (не підключається):** як і в Lab 2, свідомо не додавала онлайн-еквайринг, щоб не ускладнювати архітектуру; клієнт платить на рецепції, а адміністратор активує абонемент через `ReceptionScreen`.
 
 ## Трасування
