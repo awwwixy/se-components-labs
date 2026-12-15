@@ -114,4 +114,23 @@ BookingRepository -up- IBookingRepo
 SubscriptionRepository -up- ISubscriptionRepo
 ClientService --( IClientRepo
 ScheduleService --( IClassRepo
-CheckInService --(
+CheckInService --( IVisitRepo
+BookingService --( IBookingRepo
+BookingService --( IClassRepo
+SubscriptionService --( ISubscriptionRepo
+SubscriptionService --( IVisitRepo
+
+' Data Access -> БД
+FitnessClubDB -up- IDatabase
+ClientRepository --( IDatabase
+ClassRepository --( IDatabase
+VisitRepository --( IDatabase
+BookingRepository --( IDatabase
+SubscriptionRepository --( IDatabase
+
+' сповіщення: INotification на рівні сервісів, надається NotificationProvider через порт
+BookingService -right-( INotification
+SubscriptionService -left-( INotification
+NotificationPort -up- INotification
+NotificationPort --> NotificationProvider
+@enduml
